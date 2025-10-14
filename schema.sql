@@ -1,63 +1,60 @@
--- SCHEMA: Music Streaming Platform Analytics (PostgreSQL/Standard SQL)
+-- SCHEMA: E-commerce Sales and Inventory Tracking (MySQL)
+-- Note: Uses INT AUTO_INCREMENT, the standard MySQL syntax for auto-incrementing primary keys.
 
--- 1. Artists Table (Dimension)
-CREATE TABLE Artists (
-    artist_id SERIAL PRIMARY KEY,
-    name VARCHAR(150) NOT NULL,
-    country VARCHAR(100),
-    genre_primary VARCHAR(50)
-);
-
--- 2. Users Table (Dimension)
-CREATE TABLE Users (
-    user_id SERIAL PRIMARY KEY,
-    username VARCHAR(100) UNIQUE NOT NULL,
+-- 1. Customers Table
+CREATE TABLE Customers (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
     registration_date DATE NOT NULL,
-    subscription_type VARCHAR(20) NOT NULL -- 'Free', 'Premium', 'Family'
+    customer_segment VARCHAR(50) -- e.g., 'Wholesale', 'Retail', 'VIP'
 );
 
--- 3. Albums Table (Dimension)
-CREATE TABLE Albums (
-    album_id SERIAL PRIMARY KEY,
-    title VARCHAR(200) NOT NULL,
-    artist_id INT REFERENCES Artists(artist_id) ON DELETE CASCADE,
-    release_year INT
+-- 2. Products Table
+CREATE TABLE Products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    cost DECIMAL(10, 2) NOT NULL
 );
 
--- 4. Tracks Table (Dimension)
-CREATE TABLE Tracks (
-    track_id SERIAL PRIMARY KEY,
-    title VARCHAR(200) NOT NULL,
-    album_id INT REFERENCES Albums(album_id) ON DELETE CASCADE,
-    duration_seconds INT NOT NULL
-);
-
--- 5. Playlists Table (Dimension)
-CREATE TABLE Playlists (
-    playlist_id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES Users(user_id) ON DELETE CASCADE,
+-- 3. Suppliers Table (Source of Inventory)
+CREATE TABLE Suppliers (
+    supplier_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
-    creation_date DATE NOT NULL
+    contact_email VARCHAR(150)
 );
 
--- 6. PlaylistTracks Table (Junction)
--- Tracks the specific tracks included in a playlist
-CREATE TABLE PlaylistTracks (
-    playlist_track_id SERIAL PRIMARY KEY,
-    playlist_id INT REFERENCES Playlists(playlist_id) ON DELETE CASCADE,
-    track_id INT REFERENCES Tracks(track_id) ON DELETE CASCADE,
-    added_date DATE NOT NULL
+-- 4. Inventory Table (Tracks current stock levels and supplier)
+CREATE TABLE Inventory (
+    inventory_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    supplier_id INT,
+    stock_level INT NOT NULL,
+    last_restock_date DATE,
+    FOREIGN KEY (product_id) REFERENCES Products(product_id),
+    FOREIGN KEY (supplier_id) REFERENCES Suppliers(supplier_id)
 );
 
--- 7. Streams Table (Fact Table)
--- Records every time a user streams a track for analytical purposes
-CREATE TABLE Streams (
-    stream_id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES Users(user_id) ON DELETE CASCADE,
-    track_id INT REFERENCES Tracks(track_id) ON DELETE CASCADE,
-    stream_date TIMESTAMP NOT NULL,
-    stream_duration_seconds INT -- Actual time the user listened
+-- 5. Orders Table (Fact Table for Transactions)
+CREATE TABLE Orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    order_date DATETIME NOT NULL,
+    shipping_cost DECIMAL(10, 2),
+    order_status VARCHAR(50), -- e.g., 'Shipped', 'Pending', 'Cancelled'
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
 );
 
--- Add unique constraint to junction table for integrity
-ALTER TABLE PlaylistTracks ADD CONSTRAINT unique_playlist_track UNIQUE (playlist_id, track_id);
+-- 6. Order_Items Table (Junction/Detail Table for Transactions)
+CREATE TABLE Order_Items (
+    order_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price_paid DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
