@@ -1,35 +1,27 @@
-Query 1: Premium User Listening Hours
-username,total_listening_hours,subscription_type
-alice_listener,0.27,Premium
-emily_vibes,0.23,Premium
-charlie_pro,0.21,Premium
+Query 1: Customer Lifetime Value (LTV) Segmentation
+-- Calculates total profit and average profit per customer by segment.
+customer_segment,total_customers,total_revenue,total_gross_profit,avg_profit_per_customer
+VIP,1,475.00,275.00,275.00
+Retail,2,200.00,125.00,62.50
+Wholesale,0,0.00,0.00,0.00
 
-Query 2: Ranked Artists by Total Streams within Country
-artist_name,country,total_streams,rank_in_country
-Rhythm Rebels,UK,5,1
-Symphony Nova,Canada,1,1
-Electro Dream,Germany,4,1
-The Funk Apostles,USA,2,1
-Jazz Fusion Collective,USA,1,2
+Query 2: Inventory Optimization: High-Risk Products
+-- Finds products with stock < 50 units AND units sold > 5 in the last 30 days.
+product_id,name,current_stock,units_sold_last_30_days,last_restock_date
+2,Organic Coffee Beans,30,6,2024-07-10
+(Note: This highlights the coffee beans as a reorder risk due to low stock and high recent velocity.)
 
-Query 3: Top Tracks Added to Playlists but NOT Streamed
-track_title,artist_name,times_added_to_playlist
-Track B: Echoes,Symphony Nova,1
-(Note: Simulated result to showcase the intended analytical output.)
+Query 3: Time-Series Trends: Monthly Total Revenue and Growth Rate
+-- Tracks Month-over-Month sales performance (based on Shipped orders).
+sales_month,monthly_revenue,previous_month_revenue,mom_growth_percent
+2024-06,0.00,0.00,0.00
+2024-07,675.00,0.00,0.00
+(Note: July shows a revenue of 675.00, but growth is 0.00% as the prior month baseline was 0.)
 
-Query 4: Month-over-Month (MoM) New User Registration Growth
-registration_month,new_users_count,previous_month_count,mom_growth_rate
-2024-01-01,1,0,N/A (First Month)
-2024-02-01,1,1,0.00%
-2024-03-01,2,1,100.00%
-2024-04-01,1,2,-50.00%
-
-Query 5: KPI Reporting by Subscription Type
-subscription_type,active_users,total_streams,total_listening_hours,avg_stream_duration_seconds
-Premium,3,9,0.71,285.56
-Free,2,4,0.15,265.00
-
-Query 6: A/B Test: Average Track Duration by User Cohort
-user_cohort,avg_track_duration_listened,avg_actual_stream_duration
-Post-Launch Users,246.67,217.78
-Early Adopters,225.00,225.00
+Query 4: Product Performance: Rank products by Gross Margin
+-- Ranks the top products based on total accumulated profit.
+product_id,name,total_units_sold,total_profit,profit_rank
+3,Ergonomic Chair,1,200.00,1
+1,Wireless Mouse Pro,3,90.00,2
+4,Cotton T-Shirt,4,60.00,3
+2,Organic Coffee Beans,5,50.00,4
