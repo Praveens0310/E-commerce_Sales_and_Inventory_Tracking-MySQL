@@ -1,62 +1,43 @@
--- DATA INSERTS
+-- DATA INSERTS FOR MYSQL E-COMMERCE PROJECT
 
--- Artists
-INSERT INTO Artists (name, country, genre_primary) VALUES
-('The Funk Apostles', 'USA', 'Funk'),          -- 1
-('Symphony Nova', 'Canada', 'Classical'),       -- 2
-('Rhythm Rebels', 'UK', 'Rock'),               -- 3
-('Electro Dream', 'Germany', 'Electronic'),    -- 4
-('Jazz Fusion Collective', 'USA', 'Jazz');     -- 5
+-- Customers
+INSERT INTO Customers (first_name, last_name, email, registration_date, customer_segment) VALUES
+('Jordan', 'Lee', 'jordan.lee@example.com', '2024-05-01', 'Retail'),       -- 1
+('Taylor', 'Swift', 'taylor.s@example.com', '2024-05-15', 'VIP'),          -- 2
+('Alex', 'Chen', 'alex.c@example.com', '2024-06-01', 'Retail'),            -- 3
+('Maria', 'Gomez', 'maria.g@example.com', '2024-06-20', 'Wholesale');      -- 4
 
--- Users
-INSERT INTO Users (username, registration_date, subscription_type) VALUES
-('alice_listener', '2024-01-01', 'Premium'),   -- 1
-('bob_free', '2024-02-15', 'Free'),            -- 2
-('charlie_pro', '2024-03-05', 'Premium'),      -- 3
-('david_user', '2024-03-20', 'Free'),          -- 4
-('emily_vibes', '2024-04-10', 'Premium');      -- 5
+-- Suppliers
+INSERT INTO Suppliers (name, contact_email) VALUES
+('Global Supply Co.', 'supply@global.com'),      -- 1
+('Local Goods Inc.', 'contact@localgoods.com');  -- 2
 
--- Albums
-INSERT INTO Albums (title, artist_id, release_year) VALUES
-('Groove Theory', 1, 2022),                    -- 1
-('Celestial Harmonies', 2, 2023),              -- 2
-('Midnight Riot', 3, 2021),                     -- 3
-('Synthetic Dawn', 4, 2024),                   -- 4
-('Cool Breeze', 5, 2022);                      -- 5
+-- Products (Price - Cost = Profit Margin)
+INSERT INTO Products (name, category, price, cost) VALUES
+('Wireless Mouse Pro', 'Electronics', 50.00, 20.00),   -- 1
+('Organic Coffee Beans', 'Food & Beverage', 15.00, 5.00), -- 2
+('Ergonomic Chair', 'Furniture', 350.00, 150.00),       -- 3
+('Cotton T-Shirt', 'Apparel', 25.00, 10.00);            -- 4
 
--- Tracks
-INSERT INTO Tracks (title, album_id, duration_seconds) VALUES
-('Track A: Funk Intro', 1, 240),               -- 1
-('Track B: Echoes', 2, 300),                   -- 2
-('Track C: Power Chord', 3, 210),              -- 3
-('Track D: Binary Beat', 4, 180),              -- 4
-('Track E: Smooth Sax', 5, 270),               -- 5
-('Track F: Electric Pulse', 4, 200),           -- 6
-('Track G: Ballad of Fury', 3, 280),           -- 7
-('Track H: Orchestral Peak', 2, 350);          -- 8
+-- Inventory
+INSERT INTO Inventory (product_id, supplier_id, stock_level, last_restock_date) VALUES
+(1, 1, 150, '2024-07-01'), -- Mouse (High Stock)
+(2, 2, 30, '2024-07-10'),  -- Coffee (Low Stock)
+(3, 1, 50, '2024-06-25'),  -- Chair (Medium Stock)
+(4, 2, 200, '2024-07-05'); -- T-Shirt (High Stock)
 
--- Playlists (User 1 creates a "Favorites" list, User 3 creates a "Workout" list)
-INSERT INTO Playlists (user_id, name, creation_date) VALUES
-(1, 'Alice Favorites', '2024-01-10'),          -- 1
-(3, 'Charlie Workout Mix', '2024-03-15');      -- 2
+-- Orders (Using July 2024 dates for analysis)
+INSERT INTO Orders (customer_id, order_date, shipping_cost, order_status) VALUES
+(1, '2024-07-01 10:00:00', 5.00, 'Shipped'),     -- 1: Jordan
+(2, '2024-07-05 14:30:00', 0.00, 'Shipped'),     -- 2: Taylor (VIP free shipping)
+(3, '2024-07-10 09:00:00', 5.00, 'Shipped'),     -- 3: Alex
+(4, '2024-08-01 11:00:00', 15.00, 'Pending'),    -- 4: Maria (Next month purchase)
+(2, '2024-07-20 16:00:00', 0.00, 'Shipped');     -- 5: Taylor second purchase
 
--- PlaylistTracks
-INSERT INTO PlaylistTracks (playlist_id, track_id, added_date) VALUES
-(1, 1, '2024-01-11'), (1, 3, '2024-01-11'), (1, 5, '2024-01-12'), (1, 6, '2024-01-12'), -- Playlist 1 Tracks
-(2, 3, '2024-03-16'), (2, 4, '2024-03-16'), (2, 6, '2024-03-17'), (2, 7, '2024-03-17'); -- Playlist 2 Tracks
-
--- Streams (Fact Table - User activity)
-INSERT INTO Streams (user_id, track_id, stream_date, stream_duration_seconds) VALUES
-(1, 1, '2024-04-01 08:00:00', 240),
-(1, 3, '2024-04-01 08:05:00', 210),
-(2, 4, '2024-04-01 12:30:00', 180),
-(3, 3, '2024-04-02 07:00:00', 210),
-(3, 4, '2024-04-02 07:05:00', 180),
-(1, 5, '2024-04-02 18:00:00', 270),
-(4, 8, '2024-04-03 20:00:00', 350),
-(5, 7, '2024-04-04 15:00:00', 280),
-(1, 1, '2024-04-05 09:00:00', 240), -- Repeated Stream for Track 1
-(3, 4, '2024-04-05 17:00:00', 180), -- Repeated Stream for Track 4
-(3, 6, '2024-04-06 06:30:00', 200),
-(5, 7, '2024-04-06 14:00:00', 280),
-(5, 7, '2024-04-07 14:00:00', 280); -- Track 7 is highly streamed by User 5
+-- Order_Items
+INSERT INTO Order_Items (order_id, product_id, quantity, unit_price_paid) VALUES
+(1, 1, 2, 50.00), (1, 4, 1, 25.00),   -- Order 1: Mouse, T-Shirt
+(2, 3, 1, 350.00),                    -- Order 2: Chair
+(3, 2, 5, 15.00),                     -- Order 3: Coffee Beans
+(4, 1, 10, 45.00), (4, 4, 5, 20.00),  -- Order 4: Wholesale discount
+(5, 1, 1, 50.00), (5, 4, 3, 25.00);   -- Order 5: Mouse, T-Shirt
