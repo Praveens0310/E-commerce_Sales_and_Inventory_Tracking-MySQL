@@ -1,4 +1,5 @@
 E-commerce Sales and Inventory Analysis (MySQL Project)
+
 This project models a relational database for an e-commerce platform, focusing on transactional data, customer segmentation, and inventory levels. All code is written using MySQL syntax (including AUTO_INCREMENT and MySQL-specific date functions).
 
 📊 Project Goal
@@ -19,19 +20,19 @@ Fact Tables: Orders, Order_Items (Tracks every sale).
 
 Dimension Tables: Customers, Products, Suppliers, Inventory.
 
-✨ Key Analytical Techniques Demonstrated
+✨ Key Analytical Techniques Demonstrated:
 Techniques                                                                        Business Application
 
-MySQL Date Functions (DATE_FORMAT, DATE_SUB, CURDATE())                           Used for accurate time-series reporting and calculating rolling time windows     
+MySQL Date Functions (DATE_FORMAT, DATE_SUB, CURDATE())-                           Used for accurate time-series reporting and calculating rolling time windows     
                                                                                   (e.g., last 30 days of sales).
 
-CTEs & Window Functions (RANK(), LAG())                                          Calculates MoM growth rate and ranks top-performing products by profit margin 
+CTEs & Window Functions (RANK(), LAG())-                                          Calculates MoM growth rate and ranks top-performing products by profit margin 
                                                                                 (Requires MySQL 8.0+).
 
-Inventory Logic (HAVING)                                                         Identifies critical stockout risks by filtering for products with low stock but 
+Inventory Logic (HAVING)-                                                         Identifies critical stockout risks by filtering for products with low stock but 
                                                                                  high recent sales velocity.
 
-Customer Segmentation                                                            Analyzes revenue and profit broken down by customer type (e.g., Retail vs. 
+Customer Segmentation-                                                            Analyzes revenue and profit broken down by customer type (e.g., Retail vs. 
                                                                                  Wholesale).
 
 
